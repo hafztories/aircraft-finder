@@ -64,27 +64,6 @@ function shell() {
         </div>
       </section>
 
-      <section class="finder-highlights container" aria-label="How to use Aircraft Finder">
-        <div class="highlights-heading">
-          <div><p class="eyebrow highlight-eyebrow"><span class="eyebrow-line"></span> QUICK GUIDE</p><h2>Find aircraft in <em>three easy steps</em></h2></div>
-          <p class="highlights-intro">Search by name or code, then explore the details that matter to you.</p>
-        </div>
-        <div class="highlight-grid">
-          <article class="finder-highlight">
-            <div class="highlight-top"><span class="highlight-label">01 / SEARCH</span><span class="highlight-mark" aria-hidden="true">⌕</span></div>
-            <h3>Find by name or code</h3><p>Look up an aircraft by name, type code, or ICAO code.</p><span class="highlight-example">NAME · TYPE CODE · ICAO</span>
-          </article>
-          <article class="finder-highlight">
-            <div class="highlight-top"><span class="highlight-label">02 / FILTER</span><span class="highlight-mark" aria-hidden="true">⌖</span></div>
-            <h3>Make it a closer match</h3><p>Choose a family, engine, body type, or seat count.</p><span class="highlight-example">FAMILY · ENGINE · SEATS</span>
-          </article>
-          <article class="finder-highlight">
-            <div class="highlight-top"><span class="highlight-label">03 / COMPARE</span><span class="highlight-mark" aria-hidden="true">⇄</span></div>
-            <h3>Save what you find</h3><p>Keep favorites or compare up to three aircraft.</p><span class="highlight-example">SAVE · SHORTLIST · COMPARE</span>
-          </article>
-        </div>
-      </section>
-
       <section class="catalog-section container" id="catalog">
         <div class="section-heading">
           <div><p class="eyebrow dark"><span class="eyebrow-line"></span> AIRCRAFT DIRECTORY</p><h2>Explore <em>aircraft</em></h2></div>
