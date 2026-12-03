@@ -64,19 +64,25 @@ function shell() {
         </div>
       </section>
 
-      <section class="finder-highlights container" aria-label="Aircraft Finder features">
-        <article class="finder-highlight">
-          <span class="highlight-mark" aria-hidden="true">⌕</span>
-          <div><p class="highlight-label">01 / SEARCH</p><h2>Find by name or code</h2><p>Look up an aircraft by name, type code, or ICAO code.</p></div>
-        </article>
-        <article class="finder-highlight">
-          <span class="highlight-mark" aria-hidden="true">⌖</span>
-            <div><p class="highlight-label">02 / FILTER</p><h2>Narrow your search</h2><p>Choose an aircraft family, engine type, body type, or seat count.</p></div>
-        </article>
-        <article class="finder-highlight">
-          <span class="highlight-mark" aria-hidden="true">⇄</span>
-          <div><p class="highlight-label">03 / COMPARE</p><h2>Keep your shortlist</h2><p>Save favorites or compare up to three aircraft.</p></div>
-        </article>
+      <section class="finder-highlights container" aria-label="How to use Aircraft Finder">
+        <div class="highlights-heading">
+          <div><p class="eyebrow highlight-eyebrow"><span class="eyebrow-line"></span> QUICK GUIDE</p><h2>Find aircraft in <em>three easy steps</em></h2></div>
+          <p class="highlights-intro">Search by name or code, then explore the details that matter to you.</p>
+        </div>
+        <div class="highlight-grid">
+          <article class="finder-highlight">
+            <div class="highlight-top"><span class="highlight-label">01 / SEARCH</span><span class="highlight-mark" aria-hidden="true">⌕</span></div>
+            <h3>Find by name or code</h3><p>Look up an aircraft by name, type code, or ICAO code.</p><span class="highlight-example">NAME · TYPE CODE · ICAO</span>
+          </article>
+          <article class="finder-highlight">
+            <div class="highlight-top"><span class="highlight-label">02 / FILTER</span><span class="highlight-mark" aria-hidden="true">⌖</span></div>
+            <h3>Make it a closer match</h3><p>Choose a family, engine, body type, or seat count.</p><span class="highlight-example">FAMILY · ENGINE · SEATS</span>
+          </article>
+          <article class="finder-highlight">
+            <div class="highlight-top"><span class="highlight-label">03 / COMPARE</span><span class="highlight-mark" aria-hidden="true">⇄</span></div>
+            <h3>Save what you find</h3><p>Keep favorites or compare up to three aircraft.</p><span class="highlight-example">SAVE · SHORTLIST · COMPARE</span>
+          </article>
+        </div>
       </section>
 
       <section class="catalog-section container" id="catalog">
@@ -92,10 +98,10 @@ function shell() {
             <div class="filter-control"><label for="seats-filter">PASSENGER SEATS</label><select id="seats-filter"><option value="">Any seat count</option><option value="zero">0 seats</option><option value="1-4">1–4 seats</option><option value="5-9">5–9 seats</option><option value="10-19">10–19 seats</option><option value="20+">20+ seats</option><option value="missing">Not provided</option></select></div>
             <button class="reset-button" id="reset-filters" type="button"><span aria-hidden="true">↺</span> Reset</button>
           </div>
-          <div class="filter-foot"><span><i class="filter-dot"></i> Use the filters to narrow the list</span><span id="active-filter-summary">All aircraft</span></div>
+          <div class="filter-foot"><span><i class="filter-dot"></i> Use a filter to see matching aircraft</span><span id="active-filter-summary">Search to begin</span></div>
         </div>
 
-        <div class="results-toolbar">
+        <div class="results-toolbar" hidden>
           <div class="results-meta">
             <div class="results-label"><span class="live-dot"></span><strong id="result-count">—</strong><span>matching aircraft</span></div>
             <label class="sort-control" for="sort-filter"><span>Sort</span><select id="sort-filter"><option value="name">Name A–Z</option><option value="seats-desc">Most seats</option><option value="seats-asc">Fewest seats</option></select></label>
@@ -107,9 +113,14 @@ function shell() {
           </div>
         </div>
 
-        <div class="records-grid" id="records-grid" aria-live="polite" aria-busy="false"></div>
+        <div class="search-prompt" id="search-prompt" role="status" aria-live="polite">
+          <div class="search-prompt-mark" aria-hidden="true">⌕</div>
+          <div class="search-prompt-copy"><p class="search-prompt-label">READY WHEN YOU ARE</p><h3>Search to see aircraft</h3><p>Enter a name or code above, or choose a filter to get started.</p></div>
+          <span class="search-prompt-step"><b>01</b> SEARCH FIRST</span>
+        </div>
+        <div class="records-grid" id="records-grid" aria-live="polite" aria-busy="false" hidden></div>
         <div class="empty-state" id="empty-state" role="status" aria-live="polite" hidden><div class="empty-symbol" aria-hidden="true">⌕</div><h3>No aircraft found</h3><p>Try another name or code, or clear your filters and search again.</p><button class="button-primary" type="button" id="empty-reset">Clear search and filters</button></div>
-        <div class="load-more-wrap"><button class="load-more" id="load-more" type="button">Show more aircraft <span aria-hidden="true">↓</span></button></div>
+        <div class="load-more-wrap" hidden><button class="load-more" id="load-more" type="button">Show more aircraft <span aria-hidden="true">↓</span></button></div>
       </section>
 
     </main>
@@ -220,25 +231,41 @@ function updateFilters() {
 
 function activeFilterText() {
   const values = [
+    document.querySelector('#search-input').value.trim() && `Search “${document.querySelector('#search-input').value.trim()}”`,
     document.querySelector('#family-filter').value && `Family ${document.querySelector('#family-filter').selectedOptions[0].textContent}`,
     document.querySelector('#engine-filter').value && `Engine ${document.querySelector('#engine-filter').value}`,
     document.querySelector('#body-filter').value && `Body ${document.querySelector('#body-filter').value}`,
     document.querySelector('#seats-filter').value && `${document.querySelector('#seats-filter').selectedOptions[0].textContent}`,
     showFavoritesOnly && 'Saved only',
   ].filter(Boolean);
-  return values.length ? values.join(' · ') : 'All aircraft';
+  return values.length ? values.join(' · ') : 'Search to begin';
+}
+
+function hasSearchCriteria() {
+  return Boolean(
+    document.querySelector('#search-input').value.trim() ||
+    document.querySelector('#family-filter').value ||
+    document.querySelector('#engine-filter').value ||
+    document.querySelector('#body-filter').value ||
+    document.querySelector('#seats-filter').value ||
+    showFavoritesOnly
+  );
 }
 
 function renderResults(resetLimit = false) {
   if (resetLimit) visibleCount = pageSize;
-  const results = currentResults();
+  const hasCriteria = hasSearchCriteria();
+  const results = hasCriteria ? currentResults() : [];
   const grid = document.querySelector('#records-grid');
   const shown = results.slice(0, visibleCount);
   grid.innerHTML = shown.map(recordCard).join('');
+  grid.hidden = !hasCriteria || results.length === 0;
+  document.querySelector('#search-prompt').hidden = hasCriteria;
+  document.querySelector('.results-toolbar').hidden = !hasCriteria;
   document.querySelector('#result-count').textContent = results.length.toLocaleString();
   document.querySelector('#active-filter-summary').textContent = activeFilterText();
-  document.querySelector('#empty-state').hidden = results.length > 0;
-  document.querySelector('#load-more').hidden = results.length <= visibleCount;
+  document.querySelector('#empty-state').hidden = !hasCriteria || results.length > 0;
+  document.querySelector('.load-more-wrap').hidden = !hasCriteria || results.length <= visibleCount;
   document.querySelector('#favorites-count').textContent = favorites.size;
   document.querySelector('#favorites-toggle').setAttribute('aria-pressed', String(showFavoritesOnly));
   document.querySelector('#favorites-toggle').classList.toggle('is-active', showFavoritesOnly);
@@ -246,8 +273,9 @@ function renderResults(resetLimit = false) {
 }
 
 function scrollToSearchResults() {
-  const hasResults = currentResults().length > 0;
-  const target = document.querySelector(hasResults ? '.results-toolbar' : '#empty-state');
+  const hasCriteria = hasSearchCriteria();
+  const hasResults = hasCriteria && currentResults().length > 0;
+  const target = document.querySelector(!hasCriteria ? '#search-prompt' : hasResults ? '.results-toolbar' : '#empty-state');
   document.querySelector('#search-input').blur();
   target.scrollIntoView({
     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
