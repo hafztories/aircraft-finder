@@ -65,10 +65,19 @@ function shell() {
         </div>
       </section>
 
-      <section class="container stats-row" aria-label="Aircraft finder overview">
-        <div class="stat"><span class="stat-number" id="total-count">—</span><span class="stat-label">AIRCRAFT TYPES</span></div>
-        <div class="stat"><span class="stat-number" id="family-count">—</span><span class="stat-label">FAMILY CODES</span></div>
-        <p class="stats-note">Find aircraft by name, type code, or specifications.</p>
+      <section class="finder-highlights container" aria-label="Aircraft Finder features">
+        <article class="finder-highlight">
+          <span class="highlight-mark" aria-hidden="true">⌕</span>
+          <div><p class="highlight-label">01 / SEARCH</p><h2>Find by name or code</h2><p>Look up an aircraft by name, type code, or ICAO code.</p></div>
+        </article>
+        <article class="finder-highlight">
+          <span class="highlight-mark" aria-hidden="true">⌖</span>
+          <div><p class="highlight-label">02 / FILTER</p><h2>Narrow your search</h2><p>Choose family, engine, and body codes to focus the list.</p></div>
+        </article>
+        <article class="finder-highlight">
+          <span class="highlight-mark" aria-hidden="true">⇄</span>
+          <div><p class="highlight-label">03 / COMPARE</p><h2>Keep your shortlist</h2><p>Save favorites or compare up to three aircraft.</p></div>
+        </article>
       </section>
 
       <section class="catalog-section container" id="catalog">
@@ -385,8 +394,6 @@ async function start() {
     const dataset = await response.json();
     if (!Array.isArray(dataset.records) || dataset.records.length === 0) throw new Error('Aircraft data file is empty or invalid.');
     records = dataset.records;
-    document.querySelector('#total-count').textContent = records.length.toLocaleString();
-    document.querySelector('#family-count').textContent = new Set(records.map((record) => record.familyCode).filter(Boolean)).size;
     updateFilters();
     bindEvents();
     renderResults();
