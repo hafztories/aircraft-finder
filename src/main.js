@@ -46,12 +46,12 @@ function shell() {
             <p class="eyebrow"><span class="eyebrow-line"></span> AIRCRAFT EXPLORER</p>
             <h1>Find your<br /><em>aircraft type.</em></h1>
             <p class="hero-intro">Search by name or type code. Explore aircraft details, compare specifications, and save your favorites.</p>
-            <div class="search-wrap">
+            <form class="search-wrap" id="search-form" role="search">
               <span class="search-icon" aria-hidden="true">⌕</span>
               <label class="sr-only" for="search-input">Search aircraft name or code</label>
               <input id="search-input" type="search" autocomplete="off" placeholder="Try a name, type code, or ICAO code…" />
-              <kbd>LIVE SEARCH</kbd>
-            </div>
+              <button class="search-submit" type="submit">Find</button>
+            </form>
             <div class="search-note"><span class="sparkle">✳</span> Search names and every code field together</div>
           </div>
           <div class="hero-art" aria-hidden="true">
@@ -105,7 +105,7 @@ function shell() {
         </div>
 
         <div class="records-grid" id="records-grid" aria-live="polite" aria-busy="false"></div>
-        <div class="empty-state" id="empty-state" hidden><div class="empty-symbol">⌕</div><h3>No matching aircraft</h3><p>Try another name or code, or clear a filter to widen the search.</p><button class="button-primary" type="button" id="empty-reset">Clear search and filters</button></div>
+        <div class="empty-state" id="empty-state" role="status" aria-live="polite" hidden><div class="empty-symbol" aria-hidden="true">⌕</div><h3>No aircraft found</h3><p>Try another name or code, or clear your filters and search again.</p><button class="button-primary" type="button" id="empty-reset">Clear search and filters</button></div>
         <div class="load-more-wrap"><button class="load-more" id="load-more" type="button">Show more aircraft <span aria-hidden="true">↓</span></button></div>
       </section>
 
@@ -215,6 +215,16 @@ function renderResults(resetLimit = false) {
   document.querySelector('#favorites-toggle').setAttribute('aria-pressed', String(showFavoritesOnly));
   document.querySelector('#favorites-toggle').classList.toggle('is-active', showFavoritesOnly);
   renderCompareTray();
+}
+
+function scrollToSearchResults() {
+  const hasResults = currentResults().length > 0;
+  const target = document.querySelector(hasResults ? '.results-toolbar' : '#empty-state');
+  document.querySelector('#search-input').blur();
+  target.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    block: hasResults ? 'start' : 'center',
+  });
 }
 
 function renderCompareTray() {
@@ -347,6 +357,11 @@ function resetFilters() {
 function bindEvents() {
   const search = document.querySelector('#search-input');
   search.addEventListener('input', () => renderResults(true));
+  document.querySelector('#search-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    renderResults(true);
+    scrollToSearchResults();
+  });
   for (const id of ['family-filter', 'engine-filter', 'body-filter']) {
     document.getElementById(id).addEventListener('change', () => renderResults(true));
   }
