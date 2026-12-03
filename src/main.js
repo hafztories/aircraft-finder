@@ -59,7 +59,6 @@ function shell() {
             <div class="hero-plane">${outlinePlane}</div>
             <span class="coordinate coord-a">40° 42′ 46.08″ N</span>
             <span class="coordinate coord-b">AIRCRAFT PROFILE / 001</span>
-            <div class="hero-stamp"><span>FIELD</span><b>NOTES</b><i>DATA FIRST</i></div>
           </div>
           <div class="hero-bottom"><span>SEARCH · COMPARE · SAVE</span></div>
         </div>
