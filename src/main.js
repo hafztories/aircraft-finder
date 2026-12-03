@@ -45,11 +45,11 @@ function shell() {
           <div class="hero-copy">
             <p class="eyebrow"><span class="eyebrow-line"></span> AIRCRAFT EXPLORER</p>
             <h1>Find your<br /><em>aircraft type.</em></h1>
-            <p class="hero-intro">Search by name or type code. Explore aircraft details, compare specifications, and save your favorites.</p>
+            <p class="hero-intro">Search for an aircraft by name or code. View its details, compare aircraft, and save favorites.</p>
             <form class="search-wrap" id="search-form" role="search">
               <span class="search-icon" aria-hidden="true">⌕</span>
               <label class="sr-only" for="search-input">Search aircraft name or code</label>
-              <input id="search-input" type="search" autocomplete="off" placeholder="Try a name, type code, or ICAO code…" />
+              <input id="search-input" type="search" autocomplete="off" placeholder="Enter an aircraft name or code…" />
               <button class="search-submit" type="submit">Find</button>
             </form>
             <div class="search-note"><span class="sparkle">✳</span> Search names and every code field together</div>
@@ -72,7 +72,7 @@ function shell() {
         </article>
         <article class="finder-highlight">
           <span class="highlight-mark" aria-hidden="true">⌖</span>
-          <div><p class="highlight-label">02 / FILTER</p><h2>Narrow your search</h2><p>Choose family, engine, and body codes to focus the list.</p></div>
+            <div><p class="highlight-label">02 / FILTER</p><h2>Narrow your search</h2><p>Choose an aircraft family, engine type, body type, or seat count.</p></div>
         </article>
         <article class="finder-highlight">
           <span class="highlight-mark" aria-hidden="true">⇄</span>
@@ -87,16 +87,20 @@ function shell() {
 
         <div class="filter-panel">
           <div class="filter-grid">
-            <div class="filter-control"><label for="family-filter">FAMILY CODE</label><select id="family-filter"><option value="">All family codes</option></select></div>
-            <div class="filter-control"><label for="engine-filter">ENGINE CODE</label><select id="engine-filter"><option value="">All engine codes</option></select></div>
-            <div class="filter-control"><label for="body-filter">BODY CODE</label><select id="body-filter"><option value="">All body codes</option></select></div>
+            <div class="filter-control"><label for="family-filter">AIRCRAFT FAMILY</label><select id="family-filter"><option value="">All families</option></select></div>
+            <div class="filter-control"><label for="engine-filter">ENGINE TYPE</label><select id="engine-filter"><option value="">All engine types</option></select></div>
+            <div class="filter-control"><label for="body-filter">BODY TYPE</label><select id="body-filter"><option value="">All body types</option></select></div>
+            <div class="filter-control"><label for="seats-filter">PASSENGER SEATS</label><select id="seats-filter"><option value="">Any seat count</option><option value="zero">0 seats</option><option value="1-4">1–4 seats</option><option value="5-9">5–9 seats</option><option value="10-19">10–19 seats</option><option value="20+">20+ seats</option><option value="missing">Not provided</option></select></div>
             <button class="reset-button" id="reset-filters" type="button"><span aria-hidden="true">↺</span> Reset</button>
           </div>
-          <div class="filter-foot"><span><i class="filter-dot"></i> Narrow results with aircraft codes</span><span id="active-filter-summary">All aircraft</span></div>
+          <div class="filter-foot"><span><i class="filter-dot"></i> Use the filters to narrow the list</span><span id="active-filter-summary">All aircraft</span></div>
         </div>
 
         <div class="results-toolbar">
-          <div class="results-label"><span class="live-dot"></span><strong id="result-count">—</strong><span>matching aircraft</span></div>
+          <div class="results-meta">
+            <div class="results-label"><span class="live-dot"></span><strong id="result-count">—</strong><span>matching aircraft</span></div>
+            <label class="sort-control" for="sort-filter"><span>Sort</span><select id="sort-filter"><option value="name">Name A–Z</option><option value="seats-desc">Most seats</option><option value="seats-asc">Fewest seats</option></select></label>
+          </div>
           <div class="toolbar-actions">
             <button class="tool-button" id="favorites-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Saved <b id="favorites-count">0</b></button>
             <button class="tool-button" id="export-csv" type="button"><span aria-hidden="true">↓</span> Export CSV</button>
@@ -147,11 +151,20 @@ function matchesSearch(record, query) {
   return searchable.includes(query.toLocaleLowerCase());
 }
 
+function seatCount(record) {
+  const value = record.specifications?.seatCount;
+  if (value === null || value === undefined || value === '') return null;
+  const count = Number(value);
+  return Number.isFinite(count) ? count : null;
+}
+
 function currentResults() {
   const query = document.querySelector('#search-input').value.trim();
   const family = document.querySelector('#family-filter').value;
   const engine = document.querySelector('#engine-filter').value;
   const body = document.querySelector('#body-filter').value;
+  const seats = document.querySelector('#seats-filter').value;
+  const sort = document.querySelector('#sort-filter').value;
   return records.filter((record) => {
     if (!matchesSearch(record, query)) return false;
     if (family === '__missing__') {
@@ -159,9 +172,24 @@ function currentResults() {
     } else if (family && record.familyCode !== family) return false;
     if (engine && record.specifications.engineTypeCode !== engine) return false;
     if (body && record.specifications.bodyTypeCode !== body) return false;
+    const count = seatCount(record);
+    if (seats === 'missing' && count !== null) return false;
+    if (seats === 'zero' && count !== 0) return false;
+    if (seats === '1-4' && !(count >= 1 && count <= 4)) return false;
+    if (seats === '5-9' && !(count >= 5 && count <= 9)) return false;
+    if (seats === '10-19' && !(count >= 10 && count <= 19)) return false;
+    if (seats === '20+' && !(count >= 20)) return false;
     if (showFavoritesOnly && !favorites.has(record.id)) return false;
     return true;
-  }).sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+  }).sort((a, b) => {
+    const nameOrder = a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+    if (sort === 'name') return nameOrder;
+    const aSeats = seatCount(a);
+    const bSeats = seatCount(b);
+    if (aSeats === null || bSeats === null) return aSeats === bSeats ? nameOrder : aSeats === null ? 1 : -1;
+    if (aSeats === bSeats) return nameOrder;
+    return sort === 'seats-desc' ? bSeats - aSeats : aSeats - bSeats;
+  });
 }
 
 function recordCard(record) {
@@ -179,9 +207,9 @@ function recordCard(record) {
 
 function updateFilters() {
   const selectConfigs = [
-    ['family-filter', [...new Set(records.map((record) => record.familyCode).filter(Boolean))].sort(), 'All family codes', true],
-    ['engine-filter', [...new Set(records.map((record) => record.specifications.engineTypeCode).filter(Boolean))].sort(), 'All engine codes', false],
-    ['body-filter', [...new Set(records.map((record) => record.specifications.bodyTypeCode).filter(Boolean))].sort(), 'All body codes', false],
+    ['family-filter', [...new Set(records.map((record) => record.familyCode).filter(Boolean))].sort(), 'All families', true],
+    ['engine-filter', [...new Set(records.map((record) => record.specifications.engineTypeCode).filter(Boolean))].sort(), 'All engine types', false],
+    ['body-filter', [...new Set(records.map((record) => record.specifications.bodyTypeCode).filter(Boolean))].sort(), 'All body types', false],
   ];
   for (const [id, values, initialLabel, includeMissing] of selectConfigs) {
     const select = document.getElementById(id);
@@ -196,6 +224,7 @@ function activeFilterText() {
     document.querySelector('#family-filter').value && `Family ${document.querySelector('#family-filter').selectedOptions[0].textContent}`,
     document.querySelector('#engine-filter').value && `Engine ${document.querySelector('#engine-filter').value}`,
     document.querySelector('#body-filter').value && `Body ${document.querySelector('#body-filter').value}`,
+    document.querySelector('#seats-filter').value && `${document.querySelector('#seats-filter').selectedOptions[0].textContent}`,
     showFavoritesOnly && 'Saved only',
   ].filter(Boolean);
   return values.length ? values.join(' · ') : 'All aircraft';
@@ -259,7 +288,7 @@ function showDetails(id) {
   if (!record) return;
   const dialog = document.querySelector('#detail-dialog');
   const rows = fieldRows(record);
-  document.querySelector('#dialog-content').innerHTML = `<div class="dialog-top"><p class="eyebrow dark"><span class="eyebrow-line"></span> AIRCRAFT DETAILS</p><button class="dialog-close" type="button" data-close-dialog aria-label="Close details">×</button></div><div class="detail-hero"><div><span class="family-tag">${record.familyCode ? `FAMILY ${escapeHtml(record.familyCode)}` : 'FAMILY CODE —'}</span><h2 id="dialog-title">${escapeHtml(record.name || 'Unnamed aircraft')}</h2><p>Specifications and identification codes</p></div><div class="detail-plane">${outlinePlane}</div></div><div class="detail-table-wrap"><table class="detail-table"><tbody>${rows.map(([label, value]) => `<tr><th scope="row">${escapeHtml(label)}</th><td>${escapeHtml(formatValue(value))}</td></tr>`).join('')}</tbody></table></div><div class="dialog-footer"><span>Aircraft specifications</span><button class="button-primary" type="button" data-close-dialog>Done <span aria-hidden="true">✓</span></button></div>`;
+  document.querySelector('#dialog-content').innerHTML = `<div class="dialog-top"><p class="eyebrow dark"><span class="eyebrow-line"></span> AIRCRAFT DETAILS</p><button class="dialog-close" type="button" data-close-dialog aria-label="Close details">×</button></div><div class="detail-hero"><div><span class="family-tag">${record.familyCode ? `FAMILY ${escapeHtml(record.familyCode)}` : 'FAMILY CODE —'}</span><h2 id="dialog-title">${escapeHtml(record.name || 'Unnamed aircraft')}</h2><p>Specifications and identification codes</p></div><div class="detail-plane">${outlinePlane}</div></div><div class="detail-table-wrap"><table class="detail-table"><tbody>${rows.map(([label, value]) => `<tr><th scope="row">${escapeHtml(label)}</th><td>${escapeHtml(formatValue(value))}</td></tr>`).join('')}</tbody></table></div><p class="unit-note">Units are not listed for measurements or ground time.</p><div class="dialog-footer"><span>Aircraft details</span><div class="dialog-footer-actions"><button class="share-button" type="button" data-share="${escapeHtml(record.id)}"><span aria-hidden="true">↗</span> Share aircraft</button><button class="button-primary" type="button" data-close-dialog>Done <span aria-hidden="true">✓</span></button></div></div>`;
   dialog.showModal();
 }
 
@@ -282,7 +311,7 @@ function showComparison() {
   ];
   const headings = selected.map((record) => `<th scope="col">${escapeHtml(record.name)}</th>`).join('');
   const body = rows.map(([label, pick]) => `<tr><th scope="row">${escapeHtml(label)}</th>${selected.map((record) => `<td>${escapeHtml(formatValue(pick(record)))}</td>`).join('')}</tr>`).join('');
-  document.querySelector('#compare-content').innerHTML = `<div class="dialog-top"><p class="eyebrow dark"><span class="eyebrow-line"></span> AIRCRAFT COMPARISON</p><button class="dialog-close" type="button" data-close-dialog aria-label="Close comparison">×</button></div><h2 id="compare-title" class="compare-title">Compare <em>aircraft</em></h2><p class="compare-intro">Review selected aircraft side by side.</p><div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th scope="col">SPECIFICATION</th>${headings}</tr></thead><tbody>${body}</tbody></table></div><div class="dialog-footer"><span>${selected.length} aircraft selected</span><button class="button-primary" type="button" data-close-dialog>Close <span aria-hidden="true">✓</span></button></div>`;
+  document.querySelector('#compare-content').innerHTML = `<div class="dialog-top"><p class="eyebrow dark"><span class="eyebrow-line"></span> AIRCRAFT COMPARISON</p><button class="dialog-close" type="button" data-close-dialog aria-label="Close comparison">×</button></div><h2 id="compare-title" class="compare-title">Compare <em>aircraft</em></h2><p class="compare-intro">Review selected aircraft side by side. Units are not listed for measurements or ground time.</p><div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th scope="col">SPECIFICATION</th>${headings}</tr></thead><tbody>${body}</tbody></table></div><div class="dialog-footer"><span>${selected.length} aircraft selected</span><button class="button-primary" type="button" data-close-dialog>Close <span aria-hidden="true">✓</span></button></div>`;
   document.querySelector('#compare-dialog').showModal();
 }
 
@@ -344,11 +373,44 @@ function exportCsv() {
   showToast(`Exported ${rows.length} aircraft.`);
 }
 
+async function shareAircraft(id) {
+  const record = records.find((item) => item.id === id);
+  if (!record) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set('aircraft', id);
+  url.hash = '';
+  const shareData = { title: `${record.name} | Aircraft Finder`, text: `View ${record.name} on Aircraft Finder.`, url: url.href };
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+      return;
+    }
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(url.href);
+    } else {
+      const input = document.createElement('textarea');
+      input.value = url.href;
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.append(input);
+      input.select();
+      const copied = document.execCommand('copy');
+      input.remove();
+      if (!copied) throw new Error('Clipboard unavailable');
+    }
+    showToast('Aircraft link copied.');
+  } catch (error) {
+    if (error.name !== 'AbortError') showToast('Could not share this aircraft.');
+  }
+}
+
 function resetFilters() {
   document.querySelector('#search-input').value = '';
   document.querySelector('#family-filter').value = '';
   document.querySelector('#engine-filter').value = '';
   document.querySelector('#body-filter').value = '';
+  document.querySelector('#seats-filter').value = '';
+  document.querySelector('#sort-filter').value = 'name';
   showFavoritesOnly = false;
   renderResults(true);
   document.querySelector('#search-input').focus();
@@ -362,7 +424,7 @@ function bindEvents() {
     renderResults(true);
     scrollToSearchResults();
   });
-  for (const id of ['family-filter', 'engine-filter', 'body-filter']) {
+  for (const id of ['family-filter', 'engine-filter', 'body-filter', 'seats-filter', 'sort-filter']) {
     document.getElementById(id).addEventListener('change', () => renderResults(true));
   }
   document.querySelector('#reset-filters').addEventListener('click', resetFilters);
@@ -381,6 +443,7 @@ function bindEvents() {
     const target = event.target.closest('button');
     if (!target) return;
     if (target.dataset.open) showDetails(target.dataset.open);
+    if (target.dataset.share) shareAircraft(target.dataset.share);
     if (target.dataset.save) toggleFavorite(target.dataset.save);
     if (target.dataset.compare) toggleCompare(target.dataset.compare);
     if (target.hasAttribute('data-close-dialog')) target.closest('dialog')?.close();
@@ -412,6 +475,8 @@ async function start() {
     updateFilters();
     bindEvents();
     renderResults();
+    const sharedAircraftId = new URLSearchParams(window.location.search).get('aircraft');
+    if (sharedAircraftId) showDetails(sharedAircraftId);
   } catch (error) {
     root.innerHTML = `<main class="load-error"><div class="error-mark">!</div><p class="eyebrow dark">AIRCRAFT FINDER</p><h1>We couldn't load<br /><em>the aircraft data.</em></h1><p>${escapeHtml(error.message || 'An unexpected error occurred.')}</p><p>Run the site with <code>npm run dev</code> so the local data file can load.</p></main>`;
   }
