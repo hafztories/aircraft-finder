@@ -1,0 +1,6 @@
+node_modules/
+dist/
+public/data/aircraft_master.json
+public/WORKBOOK_AUDIT.md
+.DS_Store
+Thumbs.db

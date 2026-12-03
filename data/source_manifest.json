@@ -1,0 +1,16 @@
+{
+  "sourceWorkbook": "Copy of Quick_Ref_AC_TYPES.xls",
+  "sourceWorkbookSha256": "E6A45243E745F71F3AF2CA698877A6D2EE7BA0ACA75D0A680F16510E2FD51A36",
+  "sourceWorksheet": "Aircraft Database",
+  "headerExcelRow": 1,
+  "firstDataExcelRow": 2,
+  "lastDataExcelRow": 578,
+  "recordCount": 577,
+  "extractFile": "aircraft_database_source.csv",
+  "extractedOn": "2026-12-03",
+  "extractNotes": [
+    "Values were captured from the Excel cell grid for the Phase 2 import.",
+    "All CSV fields are quoted; code fields remain strings and blank fields remain empty.",
+    "This extract supplements and does not replace the original .xls workbook."
+  ]
+}

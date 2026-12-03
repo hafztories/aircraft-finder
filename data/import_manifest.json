@@ -1,0 +1,84 @@
+{
+  "phase": 2,
+  "status": "master_generated_with_review_queue",
+  "generatedDate": "2026-12-03",
+  "sourceWorkbook": "Copy of Quick_Ref_AC_TYPES.xls",
+  "sourceSha256": "E6A45243E745F71F3AF2CA698877A6D2EE7BA0ACA75D0A680F16510E2FD51A36",
+  "sourceExtractSha256": "505a74fb3c7cb5cfd39719b82265366032fcea276c85c92a47a9d130722b4dbf",
+  "sourceWorksheet": "Aircraft Database",
+  "sourceExcelRows": {
+    "first": 2,
+    "last": 578,
+    "count": 577
+  },
+  "importedRecords": 577,
+  "rejectedRecords": 0,
+  "exactDuplicateRows": 0,
+  "uniqueType3Codes": 577,
+  "repeatedType5CodeValues": 63,
+  "repeatedType5CodeExtraRows": 108,
+  "repeatedModifiedIcaoValues": 2,
+  "recordsInReviewQueue": 173,
+  "blankCounts": {
+    "Air Craft Family Code": 2,
+    "Aircraft Type 3-Letter Code": 0,
+    "Aircraft Type 5-Letter Code": 0,
+    "Aircraft ICAO Code (modified)": 527,
+    "Aircraft Identifier": 0,
+    "Wingspan": 0,
+    "Length": 0,
+    "Height": 0,
+    "Number of Seats": 57,
+    "Engine Type": 0,
+    "Number of engines": 2,
+    "A/C-Body type": 0,
+    "Minimum ground time": 576
+  },
+  "familyCodeCounts": {
+    "A": 201,
+    "B": 112,
+    "C": 150,
+    "D": 66,
+    "E": 40,
+    "F": 6,
+    "(missing)": 2
+  },
+  "familyExtractCounts": {
+    "A": 201,
+    "B": 112,
+    "C": 150,
+    "D": 66,
+    "E": 40,
+    "F": 6
+  },
+  "sumFamilyExtractRecords": 575,
+  "reconciliation": {
+    "familyCountsMatch": true,
+    "unassignedMasterRows": [
+      {
+        "row": 577,
+        "name": "Storch / Fly Synthesis",
+        "code3": "STC"
+      },
+      {
+        "row": 578,
+        "name": "Bombardier / Regional Jet CRJ-1000",
+        "code3": "CRK"
+      }
+    ],
+    "alternateFullListSheet": "Aircraft Type",
+    "knownMisalignedRows": [
+      577,
+      578
+    ],
+    "rowLevelReconciliation": "Family-sheet totals reconcile to the master family counts; full field-by-field comparison of every family extract and every row of Aircraft Type is not claimed. The two known Aircraft Type tail-row splits are preserved as review flags."
+  },
+  "notes": [
+    "All original source values are retained in originalValues.",
+    "Codes are stored as strings; numeric-looking codes are not converted.",
+    "Blank values remain null in normalized fields and empty strings in originalValues; explicit zeros remain numeric zero.",
+    "Dimensions and minimum-ground-time units are unknown and left null.",
+    "Manufacturer, model, variant labels, family labels, and code meanings are not inferred.",
+    "No workbook data was edited; no records were removed."
+  ]
+}

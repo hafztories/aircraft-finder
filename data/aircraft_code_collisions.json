@@ -1,0 +1,1448 @@
+{
+  "sourceWorkbook": "Copy of Quick_Ref_AC_TYPES.xls",
+  "sourceSha256": "E6A45243E745F71F3AF2CA698877A6D2EE7BA0ACA75D0A680F16510E2FD51A36",
+  "duplicateAircraftType5Codes": [
+    {
+      "value": "H269",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-c962c9f61f2bd7a7",
+          "row": 6,
+          "code3": "H69",
+          "name": "Hughes 269C"
+        },
+        {
+          "id": "af-86f4e085f9182720",
+          "row": 9,
+          "code3": "H26",
+          "name": "Schweizer 269/300"
+        }
+      ]
+    },
+    {
+      "value": "ULAC",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-570a23bd74b30cd7",
+          "row": 23,
+          "code3": "MXP",
+          "name": "Savannah MXP-740/VG XL"
+        },
+        {
+          "id": "af-60491ec638c58242",
+          "row": 29,
+          "code3": "GT4",
+          "name": "Quick GT450 Pegasus"
+        }
+      ]
+    },
+    {
+      "value": "P28R",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-df19b00ca4ad3a0c",
+          "row": 28,
+          "code3": "P2A",
+          "name": "Piper PA-28R-180 Arrow"
+        },
+        {
+          "id": "af-b439f1b8ef1372e6",
+          "row": 69,
+          "code3": "P2R",
+          "name": "Piper PA-28R-201 Arrow"
+        }
+      ]
+    },
+    {
+      "value": "AS65",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-c1d5c927ba0683b7",
+          "row": 124,
+          "code3": "NDH",
+          "name": "Eurocopter (Aerosp.) SA365 Dau"
+        },
+        {
+          "id": "af-240c1fcaaa5267f9",
+          "row": 125,
+          "code3": "A65",
+          "name": "Aerospatiale AS 365 Dauphin 2"
+        }
+      ]
+    },
+    {
+      "value": "AC95",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-5cb7e4c72c6ea0ad",
+          "row": 222,
+          "code3": "AC9",
+          "name": "Gulfstream 695 Commander"
+        },
+        {
+          "id": "af-3aed58c0fd1cf4cb",
+          "row": 223,
+          "code3": "C95",
+          "name": "Rockwell 695Commander 980/1000"
+        }
+      ]
+    },
+    {
+      "value": "C550",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-716eea46a5a06956",
+          "row": 226,
+          "code3": "CC2",
+          "name": "Cessna S550/552 Citation S/II"
+        },
+        {
+          "id": "af-eb05b1d4d4ad155d",
+          "row": 231,
+          "code3": "C50",
+          "name": "Cessna 550"
+        }
+      ]
+    },
+    {
+      "value": "EC25",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-7984f268fe7c421a",
+          "row": 237,
+          "code3": "E25",
+          "name": "Eurocopter EC-225 Super Puma"
+        },
+        {
+          "id": "af-4d651012aeca03a8",
+          "row": 238,
+          "code3": "E72",
+          "name": "Eurocopter EC-725 Cougar"
+        }
+      ]
+    },
+    {
+      "value": "C650",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-8e451698c4b132d0",
+          "row": 240,
+          "code3": "CC3",
+          "name": "Cessna 650 Citation III"
+        },
+        {
+          "id": "af-d80cb499b4fef997",
+          "row": 241,
+          "code3": "CC6",
+          "name": "Cessna 650 Citation VI/VII"
+        }
+      ]
+    },
+    {
+      "value": "B190",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-f4f0964ee79621d4",
+          "row": 247,
+          "code3": "BES",
+          "name": "Beechcraft 1900C"
+        },
+        {
+          "id": "af-aeb00200e6d3c34a",
+          "row": 259,
+          "code3": "BEH",
+          "name": "Beechcraft 1900D"
+        }
+      ]
+    },
+    {
+      "value": "GLF2",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-1d3817627f71827c",
+          "row": 263,
+          "code3": "GF2",
+          "name": "Gulfstream G200"
+        },
+        {
+          "id": "af-f6523cd288230668",
+          "row": 289,
+          "code3": "GRJ",
+          "name": "Gulfstream II-(Grumman)G-1159"
+        }
+      ]
+    },
+    {
+      "value": "F2TH",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-023a48b90d1d1243",
+          "row": 273,
+          "code3": "DF2",
+          "name": "Dassault-Falcon 2000"
+        },
+        {
+          "id": "af-3c2a09ccaeedd130",
+          "row": 299,
+          "code3": "DFW",
+          "name": "Dassault-Falcon 2000 Winglets"
+        }
+      ]
+    },
+    {
+      "value": "E135",
+      "count": 3,
+      "records": [
+        {
+          "id": "af-9572413a65189c67",
+          "row": 283,
+          "code3": "ER3",
+          "name": "Embraer RJ-135"
+        },
+        {
+          "id": "af-10afe57409121327",
+          "row": 284,
+          "code3": "ERD",
+          "name": "Embraer RJ-140"
+        },
+        {
+          "id": "af-df109757e99d8fb1",
+          "row": 292,
+          "code3": "E3L",
+          "name": "Embraer RJ145/135BJ/600 Legacy"
+        }
+      ]
+    },
+    {
+      "value": "CL60",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-cece6e56064499bc",
+          "row": 286,
+          "code3": "CCJ",
+          "name": "Canadair Challenger 601/604-5"
+        },
+        {
+          "id": "af-4e4a7ae009635391",
+          "row": 295,
+          "code3": "CCB",
+          "name": "Canadair Challenger 600"
+        }
+      ]
+    },
+    {
+      "value": "CRJ2",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-c161645d240e6043",
+          "row": 294,
+          "code3": "CCL",
+          "name": "Canadair Challenger 850"
+        },
+        {
+          "id": "af-245e578381b6012d",
+          "row": 297,
+          "code3": "CR2",
+          "name": "Canadair RJ-200 Regional Jet"
+        }
+      ]
+    },
+    {
+      "value": "CRJ9",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-e00bc0fbed678c72",
+          "row": 309,
+          "code3": "CR9",
+          "name": "Canadair RJ-900 Regional Jet"
+        },
+        {
+          "id": "af-67be9227afcb9c0c",
+          "row": 323,
+          "code3": "CRA",
+          "name": "Canadair RJ-705 Regional Jet"
+        }
+      ]
+    },
+    {
+      "value": "F28",
+      "count": 4,
+      "records": [
+        {
+          "id": "af-62310c710dd19371",
+          "row": 310,
+          "code3": "F21",
+          "name": "Fokker F28-1000"
+        },
+        {
+          "id": "af-165c1dde72f66761",
+          "row": 311,
+          "code3": "F22",
+          "name": "Fokker F28-2000"
+        },
+        {
+          "id": "af-54c11ab48f3c2be8",
+          "row": 326,
+          "code3": "F23",
+          "name": "Fokker F28-3000"
+        },
+        {
+          "id": "af-f6bbdf44db4c8c07",
+          "row": 327,
+          "code3": "F24",
+          "name": "Fokker F28-4000"
+        }
+      ]
+    },
+    {
+      "value": "E170",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-904552b0e28e8daf",
+          "row": 333,
+          "code3": "E70",
+          "name": "Embraer RJ-170"
+        },
+        {
+          "id": "af-90f890f341c65229",
+          "row": 334,
+          "code3": "E75",
+          "name": "Embraer RJ-175"
+        }
+      ]
+    },
+    {
+      "value": "B461",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-f14216b704ea34f5",
+          "row": 336,
+          "code3": "141",
+          "name": "British Aerospace BAE146-100"
+        },
+        {
+          "id": "af-f8e11ef55f4d8d69",
+          "row": 337,
+          "code3": "14X",
+          "name": "British Aerospace BAE146-100F"
+        }
+      ]
+    },
+    {
+      "value": "B462",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-8b5cc874a3d7bdbd",
+          "row": 338,
+          "code3": "142",
+          "name": "British Aerospace BAE146-200"
+        },
+        {
+          "id": "af-6aec38b103cdb3b3",
+          "row": 339,
+          "code3": "14Y",
+          "name": "British Aerospace BAE146-200F"
+        }
+      ]
+    },
+    {
+      "value": "B463",
+      "count": 3,
+      "records": [
+        {
+          "id": "af-85b04317fb36a3f6",
+          "row": 340,
+          "code3": "143",
+          "name": "British Aerospace Bae146-300"
+        },
+        {
+          "id": "af-ce11fcc348e11a4d",
+          "row": 341,
+          "code3": "14F",
+          "name": "Brit.Aer. Bae146-100/200/300F"
+        },
+        {
+          "id": "af-126fa7833a85d0cd",
+          "row": 342,
+          "code3": "14Z",
+          "name": "British Aerospace Bae146-300F"
+        }
+      ]
+    },
+    {
+      "value": "DC91",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-db7cabb69e55815a",
+          "row": 349,
+          "code3": "D91",
+          "name": "Douglas DC-9-10/15"
+        },
+        {
+          "id": "af-073303c4af3333a2",
+          "row": 350,
+          "code3": "D9X",
+          "name": "Douglas DC-9-10/15F Freighter"
+        }
+      ]
+    },
+    {
+      "value": "B732",
+      "count": 4,
+      "records": [
+        {
+          "id": "af-b4be08252ca3b925",
+          "row": 358,
+          "code3": "732",
+          "name": "Boeing B737-200"
+        },
+        {
+          "id": "af-893bd68c67f0b2cb",
+          "row": 359,
+          "code3": "73A",
+          "name": "Boeing B737-200 Advanced Pax"
+        },
+        {
+          "id": "af-364317d08765ced4",
+          "row": 360,
+          "code3": "73L",
+          "name": "Boeing B737-200 Mixed Config"
+        },
+        {
+          "id": "af-4886d51c12c06440",
+          "row": 361,
+          "code3": "73X",
+          "name": "Boeing B737-200F Freighter"
+        }
+      ]
+    },
+    {
+      "value": "DHC7",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-8140f57ba647dd58",
+          "row": 362,
+          "code3": "DH7",
+          "name": "De Havilland Dash7"
+        },
+        {
+          "id": "af-60a8e51d9373b4db",
+          "row": 363,
+          "code3": "DHF",
+          "name": "De Havilland Dash7 - Freighter"
+        }
+      ]
+    },
+    {
+      "value": "DC93",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-5f5a3d2c018eb47b",
+          "row": 365,
+          "code3": "D93",
+          "name": "Douglas DC-9-32"
+        },
+        {
+          "id": "af-380e45e684d39f99",
+          "row": 366,
+          "code3": "D9C",
+          "name": "Douglas DC-9-30/32F Freighter"
+        }
+      ]
+    },
+    {
+      "value": "DC94",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-a1b56482db75c786",
+          "row": 367,
+          "code3": "D94",
+          "name": "Douglas DC-9-41"
+        },
+        {
+          "id": "af-2351b566379792a7",
+          "row": 368,
+          "code3": "D9D",
+          "name": "Douglas DC-9-40/41F Freighter"
+        }
+      ]
+    },
+    {
+      "value": "E190",
+      "count": 3,
+      "records": [
+        {
+          "id": "af-df05b4ac701c898b",
+          "row": 380,
+          "code3": "E90",
+          "name": "Embraer RJ-190"
+        },
+        {
+          "id": "af-79c6b3f92a10c415",
+          "row": 381,
+          "code3": "E95",
+          "name": "Embraer RJ-195 Winglets"
+        },
+        {
+          "id": "af-521cef1667dd1d51",
+          "row": 382,
+          "code3": "E9L",
+          "name": "Embraer Lineage 1000 - Winglets"
+        }
+      ]
+    },
+    {
+      "value": "B733",
+      "count": 4,
+      "records": [
+        {
+          "id": "af-86745767b512f2a6",
+          "row": 384,
+          "code3": "733",
+          "name": "Boeing B737-300"
+        },
+        {
+          "id": "af-f79ca8b5cb087c53",
+          "row": 385,
+          "code3": "73N",
+          "name": "Boeing B737-300 Mixed Config"
+        },
+        {
+          "id": "af-d68c31584052576b",
+          "row": 386,
+          "code3": "73Y",
+          "name": "Boeing B737-300F Freighter"
+        },
+        {
+          "id": "af-a5c609738a9a0973",
+          "row": 413,
+          "code3": "73C",
+          "name": "Boeing B737-300SP (Winglets)"
+        }
+      ]
+    },
+    {
+      "value": "B735",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-5d46ec57abf2162f",
+          "row": 387,
+          "code3": "735",
+          "name": "Boeing B737-500"
+        },
+        {
+          "id": "af-7553cda63674d64d",
+          "row": 421,
+          "code3": "73E",
+          "name": "Boeing B737-500 Winglets"
+        }
+      ]
+    },
+    {
+      "value": "B734",
+      "count": 3,
+      "records": [
+        {
+          "id": "af-91f4c36a8f2e16bb",
+          "row": 388,
+          "code3": "734",
+          "name": "Boeing B737-400"
+        },
+        {
+          "id": "af-db6c1a9d67083938",
+          "row": 389,
+          "code3": "73P",
+          "name": "Boeing B737-400F Freighter"
+        },
+        {
+          "id": "af-c59537be6b055beb",
+          "row": 390,
+          "code3": "73Q",
+          "name": "Boeing B737-400 Mixed Config"
+        }
+      ]
+    },
+    {
+      "value": "F27",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-22e7c5fe43200bb1",
+          "row": 395,
+          "code3": "F27",
+          "name": "Fokker F27-200/400/500/600"
+        },
+        {
+          "id": "af-acbe3a14aec2281a",
+          "row": 396,
+          "code3": "FK7",
+          "name": "Fairchild Hiller FH-227"
+        }
+      ]
+    },
+    {
+      "value": "DC3",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-1a848ec2fe27179d",
+          "row": 397,
+          "code3": "D3F",
+          "name": "Douglas DC-3 Skytrain"
+        },
+        {
+          "id": "af-d86e5c02c5a06204",
+          "row": 398,
+          "code3": "DC3",
+          "name": "Douglas DC-3"
+        }
+      ]
+    },
+    {
+      "value": "AN24",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-43aeab90a3f03d7e",
+          "row": 404,
+          "code3": "YN7",
+          "name": "Xian Yunshuji Y7-100C"
+        },
+        {
+          "id": "af-528212587936548a",
+          "row": 407,
+          "code3": "AN4",
+          "name": "Antonov 24"
+        }
+      ]
+    },
+    {
+      "value": "B721",
+      "count": 4,
+      "records": [
+        {
+          "id": "af-2e1055e5457a3e8c",
+          "row": 429,
+          "code3": "721",
+          "name": "Boeing B727-100 Pax"
+        },
+        {
+          "id": "af-c9eb5c3b7165b932",
+          "row": 430,
+          "code3": "72B",
+          "name": "Boeing B727-100 Mixed Config."
+        },
+        {
+          "id": "af-80254fa3f51f7094",
+          "row": 431,
+          "code3": "72X",
+          "name": "Boeing B727-100 Freighter"
+        },
+        {
+          "id": "af-9defb7b0ab0b38cf",
+          "row": 455,
+          "code3": "71W",
+          "name": "Boeing B727-100 Winglets"
+        }
+      ]
+    },
+    {
+      "value": "B722",
+      "count": 8,
+      "records": [
+        {
+          "id": "af-4c2a71ed72d371d4",
+          "row": 432,
+          "code3": "722",
+          "name": "Boeing B727-200 Pax"
+        },
+        {
+          "id": "af-943f8461a6217070",
+          "row": 433,
+          "code3": "72A",
+          "name": "Boeing B727-200 Advanced Pax"
+        },
+        {
+          "id": "af-265b800cf204417a",
+          "row": 434,
+          "code3": "72C",
+          "name": "Boeing B727-200 Mixed Config."
+        },
+        {
+          "id": "af-cd51a3d75744a8b8",
+          "row": 435,
+          "code3": "72F",
+          "name": "Boeing B727-100/200 Freighter"
+        },
+        {
+          "id": "af-ed008da300e775a6",
+          "row": 436,
+          "code3": "72M",
+          "name": "Boeing B727-100/200 Mix.Cnfg."
+        },
+        {
+          "id": "af-4456b7161f83e26d",
+          "row": 437,
+          "code3": "72S",
+          "name": "Boeing B727-200/2 Advanced Pax"
+        },
+        {
+          "id": "af-7f79aa53350442dd",
+          "row": 438,
+          "code3": "72Y",
+          "name": "Boeing B727-200 Freighter"
+        },
+        {
+          "id": "af-18fd3086a958113b",
+          "row": 456,
+          "code3": "72W",
+          "name": "Boeing B727-200A Winglets"
+        }
+      ]
+    },
+    {
+      "value": "CVLP",
+      "count": 4,
+      "records": [
+        {
+          "id": "af-f6de7458b741df39",
+          "row": 440,
+          "code3": "CV2",
+          "name": "Convair 240 Pax"
+        },
+        {
+          "id": "af-5d37c1cd2bdb71db",
+          "row": 441,
+          "code3": "CV4",
+          "name": "Convair 340/440 MetropoPax"
+        },
+        {
+          "id": "af-5a4b9755841a3476",
+          "row": 442,
+          "code3": "CVV",
+          "name": "Convair 240 Freighter"
+        },
+        {
+          "id": "af-fd11381fba6b6070",
+          "row": 443,
+          "code3": "CVX",
+          "name": "Convair 340/440 Freighter"
+        }
+      ]
+    },
+    {
+      "value": "CVLT",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-0273d8307cd37136",
+          "row": 444,
+          "code3": "CV5",
+          "name": "Convair 580 Pax"
+        },
+        {
+          "id": "af-756f308f40110043",
+          "row": 445,
+          "code3": "CVY",
+          "name": "Convair 580 Freighter"
+        }
+      ]
+    },
+    {
+      "value": "B739",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-03f11f2c009349c8",
+          "row": 451,
+          "code3": "739",
+          "name": "Boeing B737-900"
+        },
+        {
+          "id": "af-2834faabec91d120",
+          "row": 460,
+          "code3": "73J",
+          "name": "Boeing B737-900 Winglets"
+        }
+      ]
+    },
+    {
+      "value": "B737",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-c0d98c422ac242e4",
+          "row": 453,
+          "code3": "73G",
+          "name": "Boeing B737-700"
+        },
+        {
+          "id": "af-340b8ae322aef2e4",
+          "row": 458,
+          "code3": "73W",
+          "name": "Boeing B737-700 Winglets (BBJ)"
+        }
+      ]
+    },
+    {
+      "value": "B738",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-8c2fb6e237038b6f",
+          "row": 454,
+          "code3": "738",
+          "name": "Boeing B737-800"
+        },
+        {
+          "id": "af-982f73e22287b816",
+          "row": 459,
+          "code3": "73H",
+          "name": "Boeing B737-800 Winglets"
+        }
+      ]
+    },
+    {
+      "value": "DC4",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-2590909776b55d2e",
+          "row": 461,
+          "code3": "D4F",
+          "name": "Douglas DC-4 Skymaster"
+        },
+        {
+          "id": "af-5ec8d9b541194926",
+          "row": 462,
+          "code3": "DC4",
+          "name": "Douglas DC-4"
+        }
+      ]
+    },
+    {
+      "value": "DC6",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-1eefeb6f9aa0ff4e",
+          "row": 463,
+          "code3": "D6F",
+          "name": "Douglas DC-6 /C-118 Liftmaster"
+        },
+        {
+          "id": "af-bc51cbfc05c98a69",
+          "row": 464,
+          "code3": "DC6",
+          "name": "Douglas DC-6"
+        }
+      ]
+    },
+    {
+      "value": "B752",
+      "count": 4,
+      "records": [
+        {
+          "id": "af-10afc573bacdf232",
+          "row": 470,
+          "code3": "752",
+          "name": "Boeing B757-200"
+        },
+        {
+          "id": "af-47b11261b3f22a17",
+          "row": 471,
+          "code3": "75F",
+          "name": "Boeing B757-200/300F Freighter"
+        },
+        {
+          "id": "af-673aabf25a0c9ec3",
+          "row": 472,
+          "code3": "75M",
+          "name": "Boeing B757-200 Mixed Config."
+        },
+        {
+          "id": "af-c51d812b482925ee",
+          "row": 481,
+          "code3": "75W",
+          "name": "Boeing B757-200 Winglets"
+        }
+      ]
+    },
+    {
+      "value": "DC85",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-9d7af64cec7157c5",
+          "row": 484,
+          "code3": "D85",
+          "name": "Douglas DC-8-50"
+        },
+        {
+          "id": "af-7781d2c419928c20",
+          "row": 485,
+          "code3": "D8T",
+          "name": "Douglas DC-8-50F Freighter"
+        }
+      ]
+    },
+    {
+      "value": "DC86",
+      "count": 7,
+      "records": [
+        {
+          "id": "af-4534643d1a206c24",
+          "row": 486,
+          "code3": "D81",
+          "name": "Douglas DC-8-61F Freighter"
+        },
+        {
+          "id": "af-24c832d5a2f4560c",
+          "row": 504,
+          "code3": "D82",
+          "name": "Douglas DC-8-62F Freighter"
+        },
+        {
+          "id": "af-cf435e11140b7c22",
+          "row": 505,
+          "code3": "D83",
+          "name": "Douglas DC-8-63F Freighter"
+        },
+        {
+          "id": "af-a081a612ad9ba94e",
+          "row": 506,
+          "code3": "D8A",
+          "name": "Douglas DC-8-63 Passenger"
+        },
+        {
+          "id": "af-a27d33859a31726f",
+          "row": 507,
+          "code3": "D8L",
+          "name": "Douglas DC-8-62 Passenger"
+        },
+        {
+          "id": "af-5576b9a6c36f663f",
+          "row": 508,
+          "code3": "D8M",
+          "name": "Douglas DC-8-62 Mixed Config."
+        },
+        {
+          "id": "af-4f9314d849e6f68f",
+          "row": 509,
+          "code3": "D8X",
+          "name": "Douglas DC8-61/62/63F Freight."
+        }
+      ]
+    },
+    {
+      "value": "DC87",
+      "count": 3,
+      "records": [
+        {
+          "id": "af-248e34c6bad03806",
+          "row": 487,
+          "code3": "D87",
+          "name": "Douglas DC-8-71"
+        },
+        {
+          "id": "af-2e7b8d3e5d3da448",
+          "row": 502,
+          "code3": "D8Q",
+          "name": "Douglas DC-8-72"
+        },
+        {
+          "id": "af-1ae899dd0cfc8a6b",
+          "row": 503,
+          "code3": "D8Y",
+          "name": "Douglas DC8-71/72/73F Freight."
+        }
+      ]
+    },
+    {
+      "value": "A310",
+      "count": 5,
+      "records": [
+        {
+          "id": "af-55555fd47999730b",
+          "row": 488,
+          "code3": "312",
+          "name": "Airbus A310-200"
+        },
+        {
+          "id": "af-825da3a86d8b512a",
+          "row": 489,
+          "code3": "313",
+          "name": "Airbus A310-300"
+        },
+        {
+          "id": "af-bbfd1402137b2da5",
+          "row": 490,
+          "code3": "31F",
+          "name": "Airbus A310-200/300F"
+        },
+        {
+          "id": "af-2d4cad04bd935312",
+          "row": 491,
+          "code3": "31X",
+          "name": "Airbus A310-200 Freighter"
+        },
+        {
+          "id": "af-eae92af7b8a96f8e",
+          "row": 492,
+          "code3": "31Y",
+          "name": "Airbus A310-300 Freighter"
+        }
+      ]
+    },
+    {
+      "value": "B703",
+      "count": 3,
+      "records": [
+        {
+          "id": "af-be4ef26d6202313c",
+          "row": 493,
+          "code3": "703",
+          "name": "Boeing B707-320B/C Pax"
+        },
+        {
+          "id": "af-f6460638aae0ef59",
+          "row": 494,
+          "code3": "70M",
+          "name": "Boeing 707-320B/C Mixed Config"
+        },
+        {
+          "id": "af-98953c8d4259e21d",
+          "row": 495,
+          "code3": "70F",
+          "name": "Boeing B707F Freighter"
+        }
+      ]
+    },
+    {
+      "value": "A30B",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-9f07b42d030ebcb3",
+          "row": 496,
+          "code3": "AB4",
+          "name": "Airbus A300-B2/B4/C4"
+        },
+        {
+          "id": "af-b6cfcbaf9ad3f31e",
+          "row": 500,
+          "code3": "ABX",
+          "name": "Airbus A300-B2/B4/C4/F4 Freigh"
+        }
+      ]
+    },
+    {
+      "value": "A306",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-2efc5c0b4cb5f35c",
+          "row": 498,
+          "code3": "AB6",
+          "name": "Airbus A300-600 Passenger"
+        },
+        {
+          "id": "af-0d1b692e79b579a6",
+          "row": 499,
+          "code3": "ABY",
+          "name": "Airbus A300-600 Freighter"
+        }
+      ]
+    },
+    {
+      "value": "DC10",
+      "count": 7,
+      "records": [
+        {
+          "id": "af-7f5974b86d076fd6",
+          "row": 510,
+          "code3": "D11",
+          "name": "Mc Donnell Douglas DC10-10/15"
+        },
+        {
+          "id": "af-35dac2f7a02b3787",
+          "row": 511,
+          "code3": "D1X",
+          "name": "Mc Donnell Douglas DC10-10/15F"
+        },
+        {
+          "id": "af-626878be73175ed1",
+          "row": 522,
+          "code3": "D1C",
+          "name": "Mc Donnell Douglas DC10-30/40"
+        },
+        {
+          "id": "af-271abc5749938fab",
+          "row": 523,
+          "code3": "D1F",
+          "name": "Mc Don.Douglas DC10-10/30/40F"
+        },
+        {
+          "id": "af-7ad9f9b6cc2364b7",
+          "row": 524,
+          "code3": "D1M",
+          "name": "McDon.Douglas DC10-30/40 Mixed"
+        },
+        {
+          "id": "af-f509ccf7bcf7f9c2",
+          "row": 525,
+          "code3": "D1Y",
+          "name": "McDonnell Douglas DC10-30/40F"
+        },
+        {
+          "id": "af-ac7ae7cc23f0e0bd",
+          "row": 526,
+          "code3": "KCA",
+          "name": "Mc Donnell Douglas KC-10A"
+        }
+      ]
+    },
+    {
+      "value": "L101",
+      "count": 3,
+      "records": [
+        {
+          "id": "af-2ac2ad694d35c903",
+          "row": 512,
+          "code3": "L11",
+          "name": "Lockheed TriStar L1011-100"
+        },
+        {
+          "id": "af-219e9a98e2386f46",
+          "row": 520,
+          "code3": "L15",
+          "name": "Lockheed TriStar L1011-500"
+        },
+        {
+          "id": "af-82e9abb8c6635d23",
+          "row": 521,
+          "code3": "L1F",
+          "name": "Lockheed TriStar L1011-500F"
+        }
+      ]
+    },
+    {
+      "value": "B762",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-4b019a767494af5e",
+          "row": 513,
+          "code3": "762",
+          "name": "Boeing B767-200"
+        },
+        {
+          "id": "af-6785893e1ff356d7",
+          "row": 514,
+          "code3": "76X",
+          "name": "Boeing B767-200F Freighter"
+        }
+      ]
+    },
+    {
+      "value": "B763",
+      "count": 3,
+      "records": [
+        {
+          "id": "af-2be04540ab93c9b4",
+          "row": 515,
+          "code3": "763",
+          "name": "Boeing B767-300"
+        },
+        {
+          "id": "af-1312f90d75068810",
+          "row": 516,
+          "code3": "76Y",
+          "name": "Boeing B767-300F Freighter"
+        },
+        {
+          "id": "af-5c453cf9552849d4",
+          "row": 528,
+          "code3": "76W",
+          "name": "Boeing B767-300 Winglets"
+        }
+      ]
+    },
+    {
+      "value": "MD11",
+      "count": 3,
+      "records": [
+        {
+          "id": "af-91da2f04283a2e6a",
+          "row": 532,
+          "code3": "M11",
+          "name": "Mc Donnell Douglas MD-11"
+        },
+        {
+          "id": "af-d6df0f77a3ea0ae8",
+          "row": 533,
+          "code3": "M1F",
+          "name": "Mc Donnell Douglas MD-11F"
+        },
+        {
+          "id": "af-e6b95f9c891413db",
+          "row": 534,
+          "code3": "M1M",
+          "name": "Mc Donnell Douglas MD-11 Mixed"
+        }
+      ]
+    },
+    {
+      "value": "B741",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-e9f3a47db2c4ce0f",
+          "row": 535,
+          "code3": "741",
+          "name": "Boeing B747-100"
+        },
+        {
+          "id": "af-f09a252c878cb92d",
+          "row": 536,
+          "code3": "74T",
+          "name": "Boeing B747-100F Freighter"
+        }
+      ]
+    },
+    {
+      "value": "B742",
+      "count": 3,
+      "records": [
+        {
+          "id": "af-dcdd8befda4a2d7c",
+          "row": 537,
+          "code3": "742",
+          "name": "Boeing B747-200"
+        },
+        {
+          "id": "af-53326dcf70626c7e",
+          "row": 538,
+          "code3": "74C",
+          "name": "Boeing 747-228 Mixed Config."
+        },
+        {
+          "id": "af-51ac662f0f53aabf",
+          "row": 539,
+          "code3": "74X",
+          "name": "Boeing B747-200F Freighter"
+        }
+      ]
+    },
+    {
+      "value": "B743",
+      "count": 3,
+      "records": [
+        {
+          "id": "af-98d8ac3858207f48",
+          "row": 540,
+          "code3": "743",
+          "name": "Boeing B747-300"
+        },
+        {
+          "id": "af-c9411429069c0f92",
+          "row": 541,
+          "code3": "74D",
+          "name": "Boeing 747-300 Mixed Config."
+        },
+        {
+          "id": "af-d460c901eeef6726",
+          "row": 542,
+          "code3": "74U",
+          "name": "Boeing B747-300F Freighter"
+        }
+      ]
+    },
+    {
+      "value": "B74R",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-205dfbb71b19445f",
+          "row": 543,
+          "code3": "74R",
+          "name": "Boeing B747SR"
+        },
+        {
+          "id": "af-53626a84774a6f6b",
+          "row": 544,
+          "code3": "74V",
+          "name": "Boeing B747SR Freighter"
+        }
+      ]
+    },
+    {
+      "value": "IL96",
+      "count": 4,
+      "records": [
+        {
+          "id": "af-c4f6d52287ad6b36",
+          "row": 548,
+          "code3": "I93",
+          "name": "Ilyushin-96-300"
+        },
+        {
+          "id": "af-9d5bb0c58be80e4b",
+          "row": 549,
+          "code3": "I9X",
+          "name": "Ilyushin-96-300 Freighter"
+        },
+        {
+          "id": "af-619bdbf2b8d90611",
+          "row": 550,
+          "code3": "I9M",
+          "name": "Ilyushin 96M"
+        },
+        {
+          "id": "af-b95e446921dfb3a5",
+          "row": 551,
+          "code3": "I9T",
+          "name": "Ilyushin 96T Freighter"
+        }
+      ]
+    },
+    {
+      "value": "A332",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-4829df9567978f9e",
+          "row": 552,
+          "code3": "332",
+          "name": "Airbus A330-200"
+        },
+        {
+          "id": "af-4461e3cebc0dfbb5",
+          "row": 553,
+          "code3": "33X",
+          "name": "Airbus A330-200 Freighter"
+        }
+      ]
+    },
+    {
+      "value": "B77L",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-b5fae309e0b45668",
+          "row": 565,
+          "code3": "77L",
+          "name": "Boeing B777-200LR"
+        },
+        {
+          "id": "af-135abf0cacaf3faf",
+          "row": 566,
+          "code3": "77X",
+          "name": "Boeing B777-200LRF Freighter"
+        }
+      ]
+    },
+    {
+      "value": "B744",
+      "count": 3,
+      "records": [
+        {
+          "id": "af-d2966172246341fe",
+          "row": 568,
+          "code3": "744",
+          "name": "Boeing B747-400"
+        },
+        {
+          "id": "af-f0c34ec0daa8ed42",
+          "row": 569,
+          "code3": "74E",
+          "name": "Boeing 747-400 Mixed Config."
+        },
+        {
+          "id": "af-d11ce8d6bb56c55a",
+          "row": 570,
+          "code3": "74Y",
+          "name": "Boeing B747-400F Freighter"
+        }
+      ]
+    },
+    {
+      "value": "A388",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-398f8aaf9f4b6360",
+          "row": 574,
+          "code3": "388",
+          "name": "Airbus A380-800"
+        },
+        {
+          "id": "af-1146cadb93e1e95a",
+          "row": 575,
+          "code3": "38F",
+          "name": "Airbus A380F"
+        }
+      ]
+    }
+  ],
+  "duplicateModifiedIcaoCodes": [
+    {
+      "value": "B722F",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-cd51a3d75744a8b8",
+          "row": 435,
+          "code3": "72F",
+          "name": "Boeing B727-100/200 Freighter"
+        },
+        {
+          "id": "af-7f79aa53350442dd",
+          "row": 438,
+          "code3": "72Y",
+          "name": "Boeing B727-200 Freighter"
+        }
+      ]
+    },
+    {
+      "value": "DC10F",
+      "count": 2,
+      "records": [
+        {
+          "id": "af-35dac2f7a02b3787",
+          "row": 511,
+          "code3": "D1X",
+          "name": "Mc Donnell Douglas DC10-10/15F"
+        },
+        {
+          "id": "af-f509ccf7bcf7f9c2",
+          "row": 525,
+          "code3": "D1Y",
+          "name": "McDonnell Douglas DC10-30/40F"
+        }
+      ]
+    }
+  ]
+}

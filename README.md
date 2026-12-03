@@ -31,7 +31,7 @@ Favorites are stored locally in the browser and are not synced. The project cont
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/deploy.yml` builds the site and deploys `dist/` when pushed to `main` or started manually. Vite uses `/` for user or organization pages and derives the repository path for project pages from GitHub Actions' `GITHUB_REPOSITORY`. In the repository settings, select **Settings → Pages → GitHub Actions**. No repository has been initialized or pushed from this workspace.
+The workflow in `.github/workflows/deploy.yml` builds the site and deploys `dist/` when pushed to `main` or started manually. Vite uses `/` for user or organization pages and derives the repository path for project pages from GitHub Actions' `GITHUB_REPOSITORY`. Set the repository's Pages source to **GitHub Actions** under **Settings → Pages → Build and deployment**.
 
 ## Data maintenance
 

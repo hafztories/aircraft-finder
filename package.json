@@ -1,0 +1,16 @@
+{
+  "name": "aircraft-finder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "predev": "node scripts/prepare_site_data.mjs",
+    "build": "vite build",
+    "prebuild": "node scripts/prepare_site_data.mjs",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  }
+}
