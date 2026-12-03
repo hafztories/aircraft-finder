@@ -115,7 +115,7 @@ function shell() {
 
     </main>
 
-    <footer class="footer"><div class="container footer-inner"><a class="brand footer-brand" href="#top"><span class="brand-mark">${aircraftIcon}</span><span class="brand-name">Aircraft <b>Finder</b></span></a><a href="#top" class="back-top">Back to top ↑</a></div></footer>
+    <footer class="footer"><div class="container footer-inner"><a class="brand footer-brand" href="#top"><span class="brand-mark">${aircraftIcon}</span><span class="brand-name">Aircraft <b>Finder</b></span></a><p class="footer-note">Find aircraft details quickly. This directory may not include every aircraft type.<span>Made by Muhammed Hafis K · 2026</span></p><a href="#top" class="back-top">Back to top ↑</a></div></footer>
 
     <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
     <dialog id="compare-dialog" class="compare-dialog" aria-labelledby="compare-title"><div id="compare-content"></div></dialog>
